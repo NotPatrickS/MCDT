@@ -237,25 +237,16 @@ module tb2_ref;
     $display("fifo_full_test finished testing DUT");
   endtask
 
-  chnl_intf chnl0_if(
-    .clk(clk),
-    .rstn(rstn)
-  );
-  chnl_intf chnl1_if(
-    .clk(clk),
-    .rstn(rstn)
-  );
-  chnl_intf chnl2_if(
-    .clk(clk),
-    .rstn(rstn)
-  );
+  chnl_intf chnl0_if(.*);
+  chnl_intf chnl1_if(.*);
+  chnl_intf chnl2_if(.*);
 
   chnl_initiator chnl0_init(chnl0_if);
   chnl_initiator chnl1_init(chnl1_if);
   chnl_initiator chnl2_init(chnl2_if);
 
-  chnl_generator chnl0_gen;
-  chnl_generator chnl1_gen;
-  chnl_generator chnl2_gen;
+  chnl_generator chnl0_gen();
+  chnl_generator chnl1_gen();
+  chnl_generator chnl2_gen();
 
   endmodule

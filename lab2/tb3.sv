@@ -139,10 +139,13 @@ chnl_intf chnl0_if(.*);
 chnl_intf chnl1_if(.*);
 chnl_intf chnl2_if(.*);
 
+
 chnl_generator chnl0_gen, chnl1_gen, chnl2_gen;
 chnl_initiator chnl0_init, chnl1_init, chnl2_init;
 
+
 //3.1 instance class 用构建函数
+initial begin
 chnl0_init = new("chnl0_init");
 chnl1_init = new("chnl1_init");
 chnl2_init = new("chnl2_init");
@@ -160,7 +163,7 @@ chnl2_init.set_interface(chnl2_if);
 
 //一下没有变化
 
-  initial begin
+
     basic_test();
     burst_test();
     fifo_full_test();
